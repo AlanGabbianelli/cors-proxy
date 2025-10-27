@@ -1,0 +1,13 @@
+name: Restore Cache
+description: 'Restore node_modules cache'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Restore node_modules cache
+      uses: actions/cache/restore@v4
+      with:
+        path: node_modules
+        key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+        restore-keys: |
+          ${{ runner.os }}-node-
