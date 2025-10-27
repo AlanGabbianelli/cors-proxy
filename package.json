@@ -1,0 +1,20 @@
+{
+  "name": "cors-proxy",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --coverage",
+    "test:watch": "vitest watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.10.0",
+    "@cloudflare/workers-types": "^4.20241022.0",
+    "@eslint/js": "^9.38.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.38.0",
+    "globals": "^16.4.0",
+    "vitest": "^3.2.4"
+  }
+}
