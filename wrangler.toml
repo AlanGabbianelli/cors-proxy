@@ -1,0 +1,17 @@
+name = "cors-proxy"
+main = "src/index.js"
+account_id = "d368a158017e2cb7c4d27f46d5ffa5a3"
+compatibility_date = "2025-10-27"
+workers_dev = true
+
+[observability]
+enabled = true
+
+# Environment variables can be set in Cloudflare Dashboard or here.
+# Available ones with defaults are shown below. Uncomment and set as needed:
+# [vars]
+# ALLOWED_URLS = ""         # Comma-separated allowed URLs (empty = allow all)
+# TIMEOUT_MS = "20000"      # Request timeout in milliseconds (20 seconds)
+# MAX_ATTEMPTS = "2"        # Maximum number of attempts (2 attempts = 1 retry)
+# CACHE_TTL_SECONDS = "300" # Cache TTL in seconds (5 minutes)
+# VERBOSE = ""              # Verbose console logs (empty = disabled)

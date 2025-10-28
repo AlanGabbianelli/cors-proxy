@@ -29,3 +29,48 @@ jobs:
       - name: Install dependencies
         if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
+
+  lint:
+    name: Lint
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Restore cache
+        uses: ./.github/actions/restore-cache
+      - name: Run ESLint
+        run: npm run lint
+
+  test:
+    name: Test
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Restore cache
+        uses: ./.github/actions/restore-cache
+      - name: Run tests with coverage
+        run: npm test
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage
+
+  deploy:
+    name: Deploy to Cloudflare Workers
+    needs: [lint, test]
+    if: ${{ github.ref == 'refs/heads/main' && success() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Restore cache
+        uses: ./.github/actions/restore-cache
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
