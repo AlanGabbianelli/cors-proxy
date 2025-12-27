@@ -1,6 +1,8 @@
+# For local development, create a wrangler.toml.local file with your account_id:
+# account_id = "your-account-id-here"
+
 name = "cors-proxy"
 main = "src/index.js"
-account_id = "d368a158017e2cb7c4d27f46d5ffa5a3"
 compatibility_date = "2025-10-27"
 workers_dev = true
 
